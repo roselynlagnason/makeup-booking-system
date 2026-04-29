@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum Role {
+  admin
+  user
+}
+
+enum BookingStatus {
+  Pending
+  Confirmed
+  Completed
+  Cancelled
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  name      String
+  email     String    @unique
+  password  String
+  role      Role      @default(user)
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+}
+
+model Service {
+  id               Int      @id @default(autoincrement())
+  name             String
+  price            Decimal  @db.Decimal(10, 2)
+  duration         String
+  duration_minutes Int      @default(60)
+  description      String
+  createdAt        DateTime @default(now())
+}
+
+model Booking {
+  id              Int           @id @default(autoincrement())
+  userId          Int
+  customerName    String
+  email           String
+  phone           String
+  service         String
+  price           Decimal       @db.Decimal(10, 2)
+  duration        String
+  appointmentDate DateTime
+  appointmentTime String
+  address         String?
+  notes           String?
+  status          BookingStatus @default(Pending)
+  createdAt       DateTime      @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
