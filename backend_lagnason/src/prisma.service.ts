@@ -28,6 +28,8 @@ function createPrismaAdapter() {
     user: decodeURIComponent(parsedUrl.username),
     password: decodeURIComponent(parsedUrl.password),
     database,
+    // Hosted databases often require SSL: put their CA certificate in DATABASE_CA.
+    ssl: process.env.DATABASE_CA ? { ca: process.env.DATABASE_CA } : undefined,
   });
 }
 

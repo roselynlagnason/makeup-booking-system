@@ -23,14 +23,12 @@ export class AuthController {
       name: string;
       email: string;
       password: string;
-      role: 'admin' | 'user';
     },
   ) {
     return this.authService.register(
       body.name,
       body.email,
       body.password,
-      body.role || 'user',
     );
   }
 }

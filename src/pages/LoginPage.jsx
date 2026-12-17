@@ -88,7 +88,6 @@ export default function LoginPage({ onLogin }) {
         name: registerForm.name,
         email: registerForm.email,
         password: registerForm.password,
-        role: registerForm.role,
       })
 
       setSuccess(res.data.message || 'Account created successfully')

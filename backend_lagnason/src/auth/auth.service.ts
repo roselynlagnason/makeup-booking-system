@@ -35,7 +35,6 @@ export class AuthService {
     name: string,
     email: string,
     password: string,
-    role: 'admin' | 'user',
   ) {
     const existingUser = await this.prisma.user.findUnique({
       where: {
@@ -52,7 +51,8 @@ export class AuthService {
         name: name.trim(),
         email: email.trim(),
         password: password.trim(),
-        role,
+        // New accounts are always normal users.
+        role: 'user',
       },
     });
 
